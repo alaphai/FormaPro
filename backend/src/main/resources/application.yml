@@ -1,0 +1,29 @@
+# Configuration de développement (MongoDB local). Chaque valeur peut être remplacée par une
+# variable d'environnement ou par un fichier backend/.env (voir .env.example).
+spring:
+  application:
+    name: forma_pro
+  config:
+    import: optional:file:./.env[.properties]
+  data:
+    mongodb:
+      uri: ${MONGODB_URI:mongodb://localhost:27017/forma_pro}
+  jackson:
+    default-property-inclusion: non_null
+    serialization:
+      write-dates-as-timestamps: false
+
+server:
+  port: ${PORT:8080}
+  forward-headers-strategy: framework
+
+app:
+  jwt:
+    secret: ${JWT_SECRET:forma-pro-local-development-secret-change-me}
+    expiration-ms: ${JWT_EXPIRATION_MS:28800000}
+  cors:
+    allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:4200}
+  admin:
+    email: ${ADMIN_EMAIL:admin@entreprise.local}
+    password: ${ADMIN_PASSWORD:ChangeMe123!}
+    name: ${ADMIN_NAME:Administrateur}

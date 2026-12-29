@@ -1,0 +1,36 @@
+# Déploiement sur Render (Blueprint) : New + → Blueprint → choisir ce dépôt.
+# Les valeurs « sync: false » sont demandées dans le tableau de bord Render, jamais écrites ici.
+services:
+  # --- API Spring Boot (Docker) ---
+  - type: web
+    name: forma-pro-api
+    runtime: docker
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: ./backend
+    plan: free
+    healthCheckPath: /api/health
+    envVars:
+      - key: MONGODB_URI            # lien MongoDB Atlas, avec /forma_pro avant le « ? »
+        sync: false
+      - key: JWT_SECRET             # généré automatiquement par Render
+        generateValue: true
+      - key: CORS_ALLOWED_ORIGINS   # adresse du site, ex. https://forma-pro-web.onrender.com
+        sync: false
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: ADMIN_PASSWORD         # 10 caractères minimum, lettre + chiffre
+        sync: false
+
+  # --- Interface Angular (site statique) ---
+  - type: web
+    name: forma-pro-web
+    runtime: static
+    buildCommand: cd frontend && npm ci && npm run build
+    staticPublishPath: ./frontend/dist/forma_pro/browser
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
+    envVars:
+      - key: API_URL                # adresse de l'API + /api, ex. https://forma-pro-api.onrender.com/api
+        sync: false

@@ -1,0 +1,17 @@
+# Secrets
+.env
+.env.*
+
+# Dépendances et constructions
+node_modules/
+dist/
+.angular/
+target/
+
+# Éditeurs et système
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+*.log
