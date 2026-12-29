@@ -46,7 +46,7 @@ import { MODULES, MODULE_KEYS } from '../core/modules.config';
         <header class="topbar">
           <button type="button" class="burger" aria-label="Ouvrir le menu" (click)="menuOpen.set(!menuOpen())">☰</button>
           <span class="topbar-title">Plateforme de gestion des talents</span>
-          <a routerLink="/profile" class="user-pill">● {{ auth.session()?.fullName }} · {{ auth.roleLabel() }}</a>
+          <a routerLink="/profile" class="user-pill"> {{ auth.session()?.fullName }}</a>
         </header>
         <router-outlet />
       </main>
